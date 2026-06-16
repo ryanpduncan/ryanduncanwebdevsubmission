@@ -1,0 +1,244 @@
+:root {
+  --ink: #2b342c;
+  --cream: #fff5df;
+  --clay: #b85f3f;
+  --honey: #d9a441;
+  --sage: #748f6c;
+  --river: #436d7a;
+  --snow: #f4fbff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--cream), #e8efd9 58%, #d9e8ef);
+  font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+}
+
+.scratch-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  padding: 16px clamp(16px, 5vw, 64px);
+  background: rgba(255, 245, 223, .88);
+  border-bottom: 1px solid rgba(43, 52, 44, .14);
+  backdrop-filter: blur(12px);
+}
+
+.scratch-nav a {
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.scratch-nav div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  color: var(--clay);
+  font-size: 1.3rem;
+}
+
+.scratch-hero {
+  min-height: 68vh;
+  display: flex;
+  align-items: end;
+  padding: 72px clamp(16px, 7vw, 90px);
+  color: white;
+  background: linear-gradient(rgba(43, 52, 44, .24), rgba(43, 52, 44, .68)), url("../images/powder-day.jpeg") center 38%/cover;
+  overflow: hidden;
+}
+
+.hero-copy {
+  max-width: 760px;
+  animation: liftIn .8s ease both;
+}
+
+.hero-copy p {
+  color: #ffe5ae;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.hero-copy h1 {
+  margin: 0 0 22px;
+  font-size: clamp(2.8rem, 8vw, 6.8rem);
+  line-height: .96;
+}
+
+.hero-copy a,
+.bottom-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 8px;
+  background: var(--clay);
+  color: white;
+  padding: 10px 16px;
+  text-decoration: none;
+  font-weight: 900;
+}
+
+.season-wrap {
+  position: relative;
+  width: min(1120px, calc(100% - 32px));
+  margin: 64px auto;
+  min-height: 680px;
+}
+
+.river-note,
+.snow-note,
+.season-card {
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(66, 48, 26, .16);
+}
+
+.river-note {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(560px, 100%);
+  padding: 28px;
+  background: #fffaf0;
+  border: 2px solid rgba(184, 95, 63, .22);
+  color: #34413a;
+}
+
+.river-note h2,
+.snow-note h2,
+.video-shell h2,
+.viz-shell h2 {
+  margin-top: 0;
+  color: #304f42;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+}
+
+.river-note li {
+  margin: 8px 0;
+}
+
+.image-card {
+  position: absolute;
+  right: 0;
+  top: 72px;
+  width: min(420px, 46%);
+  overflow: hidden;
+  background: white;
+}
+
+.image-card img {
+  display: block;
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+}
+
+.image-card span {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  background: rgba(255, 245, 223, .92);
+  border-radius: 999px;
+  color: var(--ink);
+  padding: 8px 12px;
+  font-weight: 900;
+}
+
+.snow-note {
+  position: absolute;
+  left: 22%;
+  bottom: 0;
+  width: min(560px, 74%);
+  padding: 28px;
+  background: var(--snow);
+  border: 2px solid rgba(67, 109, 122, .22);
+}
+
+.media-grid {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.video-shell,
+.viz-shell {
+  min-width: 0;
+  padding: 20px;
+  border-radius: 8px;
+  background: rgba(255, 250, 240, .9);
+  border: 1px solid rgba(43, 52, 44, .13);
+  box-shadow: 0 18px 52px rgba(66, 48, 26, .12);
+}
+
+.video-shell iframe,
+.viz-shell iframe {
+  width: 100%;
+  height: 360px;
+  border: 0;
+  border-radius: 8px;
+  background: white;
+}
+
+.bottom-links {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto 70px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@keyframes liftIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 860px) {
+  .scratch-nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .season-wrap {
+    display: grid;
+    gap: 18px;
+    min-height: 0;
+  }
+
+  .river-note,
+  .snow-note,
+  .image-card {
+    position: static;
+    width: 100%;
+  }
+
+  .image-card img {
+    height: 360px;
+  }
+
+  .media-grid {
+    grid-template-columns: 1fr;
+  }
+}

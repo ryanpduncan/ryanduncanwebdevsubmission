@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ryan Duncan | Trout Fly Selector</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      :root {
+        --ink: #27342f;
+        --cream: #fff7e8;
+        --clay: #b95d3b;
+        --mustard: #d69d3d;
+        --sage: #6f8d6a;
+        --river: #456c78;
+        --paper: #fffdf8;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: radial-gradient(circle at top left, rgba(214, 157, 61, .26), transparent 26rem), linear-gradient(135deg, #fff7e8 0%, #f5e5cd 52%, #d9e3d1 100%);
+        font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+        min-height: 100vh;
+      }
+
+      .navbar {
+        background: rgba(255, 253, 248, .9);
+        border-bottom: 1px solid rgba(39, 52, 47, .12);
+        backdrop-filter: blur(12px);
+      }
+
+      .navbar-brand,
+      h1,
+      h2 {
+        font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+        font-weight: 700;
+      }
+
+      .app-shell {
+        width: min(1040px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 48px 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .panel {
+        background: rgba(255, 253, 248, .88);
+        border: 1px solid rgba(39, 52, 47, .12);
+        border-radius: 8px;
+        box-shadow: 0 22px 70px rgba(62, 42, 25, .16);
+        padding: 28px;
+      }
+
+      .app-hero {
+        min-height: 560px;
+        background: linear-gradient(rgba(39, 52, 47, .18), rgba(39, 52, 47, .42)), url("images/provoriver.jpeg") center/cover;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .app-hero::before {
+        content: "";
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        border: 2px solid rgba(255,255,255,.55);
+        border-radius: 50%;
+        right: 32px;
+        top: 36px;
+        animation: ripple 7s ease-in-out infinite;
+      }
+
+      .app-hero > * {
+        position: relative;
+      }
+
+      .app-hero h1 {
+        font-size: clamp(2.6rem, 7vw, 5.8rem);
+        line-height: 1;
+        max-width: 720px;
+      }
+
+      label {
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      select,
+      input[type="range"] {
+        margin-bottom: 18px;
+      }
+
+      .btn-app {
+        width: 100%;
+        border: 0;
+        border-radius: 8px;
+        background: var(--clay);
+        color: white;
+        padding: 12px 16px;
+        font-weight: 800;
+      }
+
+      .btn-app:hover {
+        background: #93452c;
+        color: white;
+      }
+
+      .result {
+        margin-top: 22px;
+        padding: 20px;
+        border-radius: 8px;
+        background: #eef4e9;
+        border: 1px solid rgba(111, 141, 106, .34);
+      }
+
+      .result h2 {
+        margin: 0 0 8px;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .tag-row span {
+        background: #fff7e8;
+        border: 1px solid rgba(39, 52, 47, .14);
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: .9rem;
+      }
+
+      @keyframes ripple {
+        0%, 100% { transform: scale(.88); opacity: .65; }
+        50% { transform: scale(1.08); opacity: .25; }
+      }
+
+      @media (max-width: 860px) {
+        .app-shell {
+          grid-template-columns: 1fr;
+          padding-top: 24px;
+        }
+
+        .app-hero {
+          min-height: 380px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Ryan Duncan</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
+            <li class="nav-item"><a class="nav-link" href="scratch.html">Scratch Page</a></li>
+            <li class="nav-item"><a class="nav-link active" href="app.html">Fly App</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="app-shell">
+      <section class="panel app-hero">
+        <p>Utah trout water</p>
+        <h1>Trout Fly Selector</h1>
+      </section>
+
+      <section class="panel">
+        <label for="season">Season</label>
+        <select class="form-select" id="season">
+          <option value="spring">Spring</option>
+          <option value="summer">Summer</option>
+          <option value="fall">Fall</option>
+          <option value="winter">Winter</option>
+        </select>
+
+        <label for="weather">Weather</label>
+        <select class="form-select" id="weather">
+          <option value="sunny">Sunny</option>
+          <option value="cloudy">Cloudy</option>
+          <option value="storm">Stormy</option>
+          <option value="snow">Snowing</option>
+        </select>
+
+        <label for="clarity">Water clarity: <span id="clarityValue">6</span>/10</label>
+        <input class="form-range" id="clarity" type="range" min="1" max="10" value="6">
+
+        <label for="pace">Current speed</label>
+        <select class="form-select" id="pace">
+          <option value="slow">Slow</option>
+          <option value="medium">Medium</option>
+          <option value="fast">Fast</option>
+        </select>
+
+        <button class="btn btn-app" id="recommend">Recommend a Fly</button>
+
+        <div class="result" id="result">
+          <h2>Parachute Adams</h2>
+          <p>A steady all-around dry fly for clear water and active surface feeding.</p>
+          <div class="tag-row">
+            <span>Dry fly</span>
+            <span>Size 14-18</span>
+            <span>Clean drift</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const clarity = document.querySelector("#clarity");
+      const clarityValue = document.querySelector("#clarityValue");
+      const result = document.querySelector("#result");
+
+      const flies = {
+        spring: {
+          clear: ["Blue Winged Olive", "Small mayfly pattern for cool spring days and steady hatches.", ["Dry or emerger", "Size 18-20", "Soft presentation"]],
+          dirty: ["San Juan Worm", "A visible, simple choice after runoff or stained water.", ["Subsurface", "Red or pink", "Add split shot"]]
+        },
+        summer: {
+          clear: ["Parachute Adams", "A reliable dry fly when trout are looking up in calmer water.", ["Dry fly", "Size 14-18", "Clean drift"]],
+          dirty: ["Pat's Rubber Legs", "A chunky nymph that stands out in fast or off-color summer water.", ["Stonefly nymph", "Size 8-12", "Fish deep"]]
+        },
+        fall: {
+          clear: ["Pheasant Tail Nymph", "A classic searching pattern when fall trout are selective.", ["Nymph", "Size 16-20", "Trail behind dry"]],
+          dirty: ["Woolly Bugger", "A mobile streamer for cloudy days, deeper seams, and aggressive fish.", ["Streamer", "Olive or black", "Vary retrieves"]]
+        },
+        winter: {
+          clear: ["Zebra Midge", "A tiny winter staple for clear, cold tailwater conditions.", ["Midge", "Size 20-24", "Light tippet"]],
+          dirty: ["Egg Pattern", "A high-visibility winter option when the water loses clarity.", ["Subsurface", "Small yarn egg", "Dead drift"]]
+        }
+      };
+
+      function recommendFly() {
+        const season = document.querySelector("#season").value;
+        const weather = document.querySelector("#weather").value;
+        const pace = document.querySelector("#pace").value;
+        const isDirty = Number(clarity.value) <= 4 || weather === "storm" || pace === "fast";
+        const pick = flies[season][isDirty ? "dirty" : "clear"];
+        const sizeNote = weather === "snow" ? "Keep it small and slow." : pace === "fast" ? "Add weight and shorten the drift." : "Focus on a natural drift.";
+
+        result.innerHTML = `
+          <h2>${pick[0]}</h2>
+          <p>${pick[1]} ${sizeNote}</p>
+          <div class="tag-row">${pick[2].map(tag => `<span>${tag}</span>`).join("")}</div>
+        `;
+      }
+
+      clarity.addEventListener("input", () => {
+        clarityValue.textContent = clarity.value;
+      });
+
+      document.querySelector("#recommend").addEventListener("click", recommendFly);
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
